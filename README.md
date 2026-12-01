@@ -241,8 +241,4 @@ Authorization: Bearer <accessToken>
 
 The Swagger page is generated from `@openapi` comments in the code. The request and response shapes are in `models/*.js`, and the routes are in `routes/*.js`. The title and version shown on the page come from `package.json`. To document a new route, see the "API documentation (Swagger / OpenAPI)" section in [update1.md](update1.md).
 
----
 
-## Build and submission guide
-
-[update1.md](update1.md) is the full step-by-step guide for this project: how each file is built and why, how to test every rubric point, and how to submit (Step 17).
