@@ -139,10 +139,7 @@ const router = express.Router();
  *         $ref: "#/components/responses/ServerError"
  */
 
-
-// Every contact route is private, so the token check covers the whole router.
 router.use(validateToken);
-// "/" is the list and create. "/:id" is one contact.
 router
   .route("/")
   .get(getContacts)

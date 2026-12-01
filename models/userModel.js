@@ -67,7 +67,6 @@
  */
 const mongoose = require("mongoose");
 
-// One document per account in the "users" collection.
 const userSchema = mongoose.Schema(
   {
     username: {
@@ -77,17 +76,14 @@ const userSchema = mongoose.Schema(
     email: {
       type: String,
       required: [true, "Please add the user email address"],
-      // A unique index, so MongoDB itself refuses a second account with this email.
       unique: true,
     },
-    // Always a bcrypt hash. The raw password is never stored.
     password: {
       type: String,
       required: [true, "Please add the user password"],
     },
   },
   {
-    // Adds createdAt and updatedAt automatically.
     timestamps: true,
   }
 );

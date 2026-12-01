@@ -63,10 +63,8 @@
  */
 const mongoose = require("mongoose");
 
-// One document per address-book entry in the "contacts" collection.
 const contactSchema = mongoose.Schema(
   {
-    // The user who owns this contact. One user has many contacts.
     user_id: {
       type: mongoose.Schema.Types.ObjectId,
       required: true,
@@ -86,7 +84,6 @@ const contactSchema = mongoose.Schema(
     },
   },
   {
-    // Adds createdAt and updatedAt automatically.
     timestamps: true,
   }
 );

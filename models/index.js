@@ -53,8 +53,6 @@
  *             $ref: "#/components/schemas/ErrorDto"
  */
 
-// One place to load every model. The comment above holds the API docs
-// pieces that are shared by all routes.
 module.exports = {
   User: require("./userModel"),
   Contact: require("./contactModel"),

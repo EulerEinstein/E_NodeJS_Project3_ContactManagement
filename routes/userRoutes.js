@@ -1,4 +1,3 @@
-
 const express = require("express");
 const {
   registerUser,
@@ -76,8 +75,6 @@ const router = express.Router();
  *         $ref: "#/components/responses/Unauthorized"
  */
 
-
-// Register and login are public. Only /current needs a token.
 router.post(
   "/register",
   requireFields(["username", "email", "password"]),
