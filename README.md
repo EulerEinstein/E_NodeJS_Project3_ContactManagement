@@ -160,7 +160,6 @@ contact_manager_backend/
     userService.js           user database queries
   constants.js               named HTTP status codes
   server.js                  app entry point
-  update1.md                 full step-by-step build and submission guide
 ```
 
 ---
@@ -239,6 +238,12 @@ Authorization: Bearer <accessToken>
 
 ## API documentation
 
-The Swagger page is generated from `@openapi` comments in the code. The request and response shapes are in `models/*.js`, and the routes are in `routes/*.js`. The title and version shown on the page come from `package.json`. To document a new route, see the "API documentation (Swagger / OpenAPI)" section in [update1.md](update1.md).
+The Swagger page is generated from `@openapi` comments in the code by `swagger-jsdoc`, and served by `swagger-ui-express`. The request and response shapes are in `models/*.js`, and the routes are in `routes/*.js`. The title and version shown on the page come from `package.json`.
 
+To document a new route:
 
+1. Add or reuse a schema in the model file, under `components: schemas:`.
+2. Add the path to the `@openapi` comment in the router file. Use the full path, such as `/api/contacts/{id}`, and give it a tag and a summary.
+3. Point the request body and responses at the schemas with `$ref: "#/components/schemas/<Name>"`.
+4. List only the status codes the controller really returns.
+5. Restart the server and check `/api/docs`.
